@@ -1262,3 +1262,4 @@ Update at 2019-10-01T13:30:10 - Updated RPC endpoints
 Update at 2019-10-01T09:38:24 - Refactored logic
 Update at 2019-10-01T18:40:02 - Added retry mechanism
 Update at 2019-10-04T16:04:34 - Refactored API
+Update at 2019-10-04T18:57:04 - Improved logging
