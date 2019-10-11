@@ -1279,3 +1279,4 @@ Update at 2019-10-09T12:30:24 - Added retry mechanism
 Update at 2019-10-09T15:15:46 - Fixed bug
 Update at 2019-10-09T18:00:52 - Updated RPC endpoints
 Update at 2019-10-11T22:02:55 - Fixed bug
+Update at 2019-10-11T14:41:07 - Refactored API
