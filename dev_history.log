@@ -1295,3 +1295,4 @@ Update at 2019-10-21T20:07:15 - Added retry mechanism
 Update at 2019-10-24T17:28:26 - Added retry mechanism
 Update at 2019-10-24T10:02:58 - Refactored API
 Update at 2019-10-24T22:36:30 - Improved logging
+Update at 2019-10-25T16:48:24 - Refactored logic
