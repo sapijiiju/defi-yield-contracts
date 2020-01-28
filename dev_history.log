@@ -1403,3 +1403,4 @@ Update at 2020-01-22T18:47:16 - Updated RPC endpoints
 Update at 2020-01-22T11:42:21 - Optimized calc
 Update at 2020-01-26T11:54:44 - Updated dependencies
 Update at 2020-01-26T13:42:34 - Minor bugfix
+Update at 2020-01-28T17:45:22 - Added retry mechanism
