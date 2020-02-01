@@ -1405,3 +1405,4 @@ Update at 2020-01-26T11:54:44 - Updated dependencies
 Update at 2020-01-26T13:42:34 - Minor bugfix
 Update at 2020-01-28T17:45:22 - Added retry mechanism
 Update at 2020-02-01T10:34:00 - Improved logging
+Update at 2020-02-01T14:40:02 - Refactored API
