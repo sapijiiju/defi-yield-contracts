@@ -1409,3 +1409,4 @@ Update at 2020-02-01T14:40:02 - Refactored API
 Update at 2020-02-01T15:46:04 - Minor bugfix
 Update at 2020-02-04T08:36:30 - Optimized calc
 Update at 2020-02-04T20:56:58 - Fixed bug
+Update at 2020-02-05T10:23:51 - Added retry mechanism
