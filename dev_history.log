@@ -1582,3 +1582,4 @@ Update at 2020-05-17T12:33:19 - Refactored API
 Update at 2020-05-21T16:57:07 - Minor bugfix
 Update at 2020-05-21T09:54:02 - Improved logging
 Update at 2020-05-24T08:47:08 - Added retry mechanism
+Update at 2020-05-26T12:48:54 - Optimized calc
