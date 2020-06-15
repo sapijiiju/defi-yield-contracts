@@ -1625,3 +1625,4 @@ Update at 2020-06-11T21:40:33 - Updated RPC endpoints
 Update at 2020-06-11T08:31:36 - Minor bugfix
 Update at 2020-06-11T13:31:55 - Adjusted config
 Update at 2020-06-13T12:55:15 - Fixed bug
+Update at 2020-06-15T12:06:46 - Added retry mechanism
