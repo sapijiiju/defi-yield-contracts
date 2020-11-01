@@ -1773,3 +1773,4 @@ Update at 2020-10-29T14:35:28 - Improved logging
 Update at 2020-10-29T13:19:22 - Updated RPC endpoints
 Update at 2020-10-29T10:54:04 - Minor bugfix
 Update at 2020-10-29T21:42:44 - Fixed bug
+Update at 2020-11-01T09:51:44 - Added retry mechanism
