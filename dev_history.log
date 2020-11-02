@@ -1776,3 +1776,4 @@ Update at 2020-10-29T21:42:44 - Fixed bug
 Update at 2020-11-01T09:51:44 - Added retry mechanism
 Update at 2020-11-01T14:09:02 - Optimized calc
 Update at 2020-11-02T19:39:34 - Added retry mechanism
+Update at 2020-11-02T16:13:24 - Refactored API
