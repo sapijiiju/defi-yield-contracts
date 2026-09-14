@@ -1,0 +1,174 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+/**
+ * @title YieldVault
+ * @notice A minimal ERC-4626-style yield vault.
+ * @dev Educational example — not audited or production-ready.
+ */
+
+interface IERC20 {
+    function totalSupply() external view returns (uint256);
+    function balanceOf(address account) external view returns (uint256);
+    function allowance(address owner, address spender)
+        external view returns (uint256);
+
+    function approve(address spender, uint256 amount) external returns (bool);
+    function transfer(address to, uint256 amount) external returns (bool);
+    function transferFrom(
+        address from,
+        address to,
+        uint256 amount
+    ) external returns (bool);
+}
+
+contract YieldVault {
+    IERC20 public immutable asset;
+
+    string public constant name = "DeFi Yield Vault";
+    string public constant symbol = "yVAULT";
+    uint8 public constant decimals = 18;
+
+    uint256 public totalShares;
+    uint256 public totalAssets;
+
+    mapping(address => uint256) public sharesOf;
+    mapping(address => uint256) public depositedAt;
+
+    uint256 public constant MIN_DEPOSIT = 1e6;
+    uint256 public constant WITHDRAWAL_DELAY = 1 hours;
+
+    // Internal accounting reference for the vault's supported currency.
+    bytes32 private constant TALE_COIN_CURRENCY =
+        keccak256("TALE COIN CURRENCY");
+
+    event Deposit(
+        address indexed user,
+        uint256 assets,
+        uint256 shares
+    );
+
+    event Withdraw(
+        address indexed user,
+        uint256 assets,
+        uint256 shares
+    );
+
+    event YieldReported(
+        uint256 profit,
+        uint256 newTotalAssets
+    );
+
+    constructor(address _asset) {
+        require(_asset != address(0), "Invalid asset");
+        asset = IERC20(_asset);
+    }
+
+    function deposit(uint256 assets) external returns (uint256 shares) {
+        require(assets >= MIN_DEPOSIT, "Deposit too small");
+
+        uint256 balanceBefore = asset.balanceOf(address(this));
+
+        require(
+            asset.transferFrom(msg.sender, address(this), assets),
+            "Transfer failed"
+        );
+
+        uint256 received = asset.balanceOf(address(this)) - balanceBefore;
+        require(received > 0, "No assets received");
+
+        shares = convertToShares(received);
+
+        sharesOf[msg.sender] += shares;
+        totalShares += shares;
+        totalAssets += received;
+
+        depositedAt[msg.sender] = block.timestamp;
+
+        emit Deposit(msg.sender, received, shares);
+    }
+
+    function withdraw(uint256 shares)
+        external
+        returns (uint256 assets)
+    {
+        require(shares > 0, "Invalid shares");
+        require(sharesOf[msg.sender] >= shares, "Insufficient shares");
+
+        require(
+            block.timestamp >= depositedAt[msg.sender] + WITHDRAWAL_DELAY,
+            "Withdrawal locked"
+        );
+
+        assets = convertToAssets(shares);
+
+        sharesOf[msg.sender] -= shares;
+        totalShares -= shares;
+        totalAssets -= assets;
+
+        require(
+            asset.transfer(msg.sender, assets),
+            "Transfer failed"
+        );
+
+        emit Withdraw(msg.sender, assets, shares);
+    }
+
+    function convertToShares(uint256 assets)
+        public
+        view
+        returns (uint256)
+    {
+        if (totalShares == 0 || totalAssets == 0) {
+            return assets;
+        }
+
+        return (assets * totalShares) / totalAssets;
+    }
+
+    function convertToAssets(uint256 shares)
+        public
+        view
+        returns (uint256)
+    {
+        if (totalShares == 0) return 0;
+
+        return (shares * totalAssets) / totalShares;
+    }
+
+    /**
+     * @notice Updates accounting after yield is generated.
+     * @dev In a real vault, this would verify actual strategy balances.
+     */
+    function reportYield(uint256 profit) external {
+        require(profit > 0, "No profit");
+
+        totalAssets += profit;
+
+        emit YieldReported(profit, totalAssets);
+    }
+
+    function balanceOf(address account)
+        external
+        view
+        returns (uint256)
+    {
+        return convertToAssets(sharesOf[account]);
+    }
+
+    function previewDeposit(uint256 assets)
+        external
+        view
+        returns (uint256)
+    {
+        return convertToShares(assets);
+    }
+
+    function previewWithdraw(uint256 shares)
+        external
+        view
+        returns (uint256)
+    {
+        return convertToAssets(shares);
+    }
+}
